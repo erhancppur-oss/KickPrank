@@ -1,0 +1,28 @@
+.gradle/
+build/
+app/build/
+local.properties
+.idea/
+*.iml
+.DS_Store
+captures/
+.cxx/
+.kotlin/
+
+# Signing secrets - NEVER commit
+keystore.properties
+*.jks
+*.keystore
+
+# release bundles
+store/*.aab
+
+# raw emulator captures
+store/raw/
+
+# local preview build
+dist/preview.html
+dist/three.min.js
+contact.png
+.claude/
+dist/auto.js

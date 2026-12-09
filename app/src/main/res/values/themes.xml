@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#1B0F22</color>
+    <style name="Theme.KickPrank" parent="Theme.AppCompat.NoActionBar">
+        <item name="colorPrimary">#FF8A1F</item>
+        <item name="colorPrimaryDark">#1B0F22</item>
+        <item name="colorAccent">#FFD34D</item>
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:statusBarColor">#1B0F22</item>
+        <item name="android:navigationBarColor">#1B0F22</item>
+        <item name="android:windowFullscreen">true</item>
+    </style>
+</resources>
