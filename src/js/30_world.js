@@ -278,7 +278,7 @@ const World = {
     const glass = box(WIN_W, WIN_H, 0.03, new THREE.MeshBasicMaterial({ color: 0xbfe4ff, transparent: true, opacity: 0.2 }), x, cy, -0.1, R);
     box(0.05, WIN_H, 0.06, TM(DS.frame), x, cy, -0.08, R);
     this.colliders.push(boxCol(op.x0, op.y0, -0.3, op.x1, op.y1, -0.08, 'glass', 0.5, { op }));
-    const tv = { fan, screenM, glow, glass, state: 'watch', t: 0 };
+    const tv = { fan, screenM, glow, glass, state: 'watch', t: 0, at: V3(x, cy, 0.3) };
     this.tv = tv;
     this.updaters.push((dt, t) => {
       tv.t += dt; fan.update(dt);

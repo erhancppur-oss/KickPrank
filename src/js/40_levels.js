@@ -76,6 +76,6 @@ const LEVELS = []; for (let i = 1; i <= LEVEL_COUNT; i++) LEVELS.push(makeLevel(
 function levelTip(cfg) {
   const req = cfg.targets.filter(t => t.type !== 'tv');
   const kinds = [...new Set(req.map(t => t.type))];
-  return kinds.length === 1 ? L('t_' + kinds[0]) : L('t_mixed');
+  return kinds.length === 1 ? L('t_' + (kinds[0] === 'tea' ? 'head' : kinds[0])) : L('t_mixed');
 }
 function requiredCount(cfg) { return cfg.targets.filter(t => t.type !== 'tv').length; }

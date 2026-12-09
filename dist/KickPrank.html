@@ -536,7 +536,7 @@ const LANGS = {
     locked: 'LOCKED', needStars: '{n} ★ needed', adUnlock: 'Watch an ad to unlock', equipped: 'EQUIPPED', swipe: 'SWIPE THE BALL TO KICK', swipe2: 'Curve your swipe to bend the shot', calm: 'CALM', tagline: 'STREET FOOTBALL', on: 'ON', off: 'OFF',
     allDone: 'You pranked the whole city! Replay levels for 3 stars.', targetsLeft: 'targets',
     d1: 'Sunny Street', d2: 'Old Town', d3: 'Rainy Lane', d4: 'Night Block', d5: 'Snowy Square',
-    t_window: 'Kick the ball through the open window!', t_head: 'Bonk the tea-drinking neighbor on the head!', t_cat: 'Startle the cat on the wall (it lands on its feet!)', t_dish: 'Hit the satellite dish and ruin the big match!', t_pot: 'Knock the flower pot off the balcony!', t_laundry: 'Knock the shirt off the washing line!', t_bin: 'Drop the ball into the trash can!', t_paper: 'Hit the sleeping man\'s newspaper!', t_walker: 'Bonk the passer-by on the head!', t_birds: 'Scare the pigeons off the roof!', t_mixed: 'Hit every target before you run out of balls!',
+    t_window: 'Kick the ball through the open window!', t_head: 'Bonk the tea-drinking neighbor on the head!', t_cat: 'Startle the cat on the wall (it lands on its feet!)', t_dish: 'Hit the satellite dish and ruin the big match!', t_pot: 'Knock the flower pot off the balcony!', t_laundry: 'Knock the shirt off the washing line!', t_bin: 'Drop the ball into the dumpster!', t_paper: 'Hit the sleeping man\'s newspaper!', t_walker: 'Bonk the passer-by on the head!', t_birds: 'Scare the pigeons off the roof!', t_mixed: 'Hit every target before you run out of balls!',
     s_hey: 'HEY!', s_ouch: 'OUCH! MY HEAD!', s_tea: 'MY TEA!!', s_match: 'MY MATCH!!', s_flowers: 'MY FLOWERS!', s_shirt: 'MY SHIRT!', s_paper: 'MY PAPER!', s_who: 'WHO KICKED THAT?!', s_kids: 'KIDS THESE DAYS!', s_window: 'MY LIVING ROOM!', s_car: 'MY CAR!',
     p_goal: 'GOAL!', p_curve: 'CURVE!', p_bank: 'BANK SHOT!', p_perfect: 'PERFECT!', p_close: 'SO CLOSE!', p_miss: 'MISS!', p_combo: 'COMBO', p_bull: 'BULLSEYE!', p_bonus: 'BONUS!' },
   tr: { name: 'Türkçe',
@@ -546,7 +546,7 @@ const LANGS = {
     locked: 'KİLİTLİ', needStars: '{n} ★ gerekli', adUnlock: 'Açmak için reklam izle', equipped: 'SEÇİLİ', swipe: 'ŞUT İÇİN TOPU KAYDIR', swipe2: 'Falso için parmağını kavisli kaydır', calm: 'SAKİN', tagline: 'SOKAK FUTBOLU', on: 'AÇIK', off: 'KAPALI',
     allDone: 'Bütün şehri işlettin! 3 yıldız için bölümleri tekrar oyna.', targetsLeft: 'hedef',
     d1: 'Güneşli Sokak', d2: 'Eski Mahalle', d3: 'Yağmurlu Sokak', d4: 'Gece Bloğu', d5: 'Karlı Meydan',
-    t_window: 'Topu açık pencereden içeri sok!', t_head: 'Balkonda çay içen amcanın kafasına vur!', t_cat: 'Duvardaki kediyi ürküt (dört ayak üstüne düşer!)', t_dish: 'Çanak anteni vur, komşunun maçını kes!', t_pot: 'Balkondaki saksıyı düşür!', t_laundry: 'Çamaşır ipindeki gömleği düşür!', t_bin: 'Topu çöp kutusuna sok!', t_paper: 'Uyuyan amcanın gazetesini vur!', t_walker: 'Yoldan geçenin kafasına vur!', t_birds: 'Çatıdaki güvercinleri ürküt!', t_mixed: 'Toplar bitmeden bütün hedefleri vur!',
+    t_window: 'Topu açık pencereden içeri sok!', t_head: 'Balkonda çay içen amcanın kafasına vur!', t_cat: 'Duvardaki kediyi ürküt (dört ayak üstüne düşer!)', t_dish: 'Çanak anteni vur, komşunun maçını kes!', t_pot: 'Balkondaki saksıyı düşür!', t_laundry: 'Çamaşır ipindeki gömleği düşür!', t_bin: 'Topu çöp konteynerine sok!', t_paper: 'Uyuyan amcanın gazetesini vur!', t_walker: 'Yoldan geçenin kafasına vur!', t_birds: 'Çatıdaki güvercinleri ürküt!', t_mixed: 'Toplar bitmeden bütün hedefleri vur!',
     s_hey: 'HEEEY!', s_ouch: 'AH KAFAM!', s_tea: 'ÇAYIM DÖKÜLDÜ!', s_match: 'MAÇIM GİTTİ!!', s_flowers: 'ÇİÇEKLERİM!', s_shirt: 'GÖMLEĞİM!', s_paper: 'GAZETEM!', s_who: 'KİM ATTI ONU?!', s_kids: 'ŞU ÇOCUKLAR YA!', s_window: 'SALONUM!', s_car: 'ARABAM!',
     p_goal: 'GOL!', p_curve: 'FALSO!', p_bank: 'BANT!', p_perfect: 'MÜKEMMEL!', p_close: 'ÇOK YAKIN!', p_miss: 'ISKA!', p_combo: 'KOMBO', p_bull: 'TAM İSABET!', p_bonus: 'BONUS!' },
   es: { name: 'Español',
@@ -1421,7 +1421,7 @@ function makeDumpster(W, D, h) {
   [-W / 2 + 0.25, W / 2 - 0.25].forEach(x => [-D / 2 + 0.15, D / 2 - 0.15].forEach(z => { const w = mesh(G.cyl(0.08, 0.08, 0.06, 10), TM(0x1b1b22), x, 0.0, z, g); w.rotation.z = Math.PI / 2; }));
   // rubbish
   mesh(G.sph(0.22, 7, 5), TM(0x2a2a2a), -0.3, h * 0.45, 0.1, g); mesh(G.sph(0.18, 7, 5), TM(0xd8d0b0), 0.35, h * 0.42, -0.15, g); box(0.3, 0.2, 0.25, TM(0xb08a5a), 0.05, h * 0.5, 0.2, g);
-  const t = new THREE.Mesh(G.plane(0.9, 0.3), new THREE.MeshBasicMaterial({ map: signTexture('RECYCLE', '#2f7a46', '#ffffff') })); t.position.set(0, h * 0.55, D / 2 + 0.035); g.add(t);
+  const t = new THREE.Mesh(G.plane(0.9, 0.3), new THREE.MeshBasicMaterial({ map: signTexture('TRASH', '#2f7a46', '#ffffff') })); t.position.set(0, h * 0.55, D / 2 + 0.035); g.add(t);
   shadowy(g, true, true);
   return g;
 }
@@ -1792,7 +1792,7 @@ const World = {
     const glass = box(WIN_W, WIN_H, 0.03, new THREE.MeshBasicMaterial({ color: 0xbfe4ff, transparent: true, opacity: 0.2 }), x, cy, -0.1, R);
     box(0.05, WIN_H, 0.06, TM(DS.frame), x, cy, -0.08, R);
     this.colliders.push(boxCol(op.x0, op.y0, -0.3, op.x1, op.y1, -0.08, 'glass', 0.5, { op }));
-    const tv = { fan, screenM, glow, glass, state: 'watch', t: 0 };
+    const tv = { fan, screenM, glow, glass, state: 'watch', t: 0, at: V3(x, cy, 0.3) };
     this.tv = tv;
     this.updaters.push((dt, t) => {
       tv.t += dt; fan.update(dt);
@@ -2147,7 +2147,7 @@ const LEVELS = []; for (let i = 1; i <= LEVEL_COUNT; i++) LEVELS.push(makeLevel(
 function levelTip(cfg) {
   const req = cfg.targets.filter(t => t.type !== 'tv');
   const kinds = [...new Set(req.map(t => t.type))];
-  return kinds.length === 1 ? L('t_' + kinds[0]) : L('t_mixed');
+  return kinds.length === 1 ? L('t_' + (kinds[0] === 'tea' ? 'head' : kinds[0])) : L('t_mixed');
 }
 function requiredCount(cfg) { return cfg.targets.filter(t => t.type !== 'tv').length; }
 
@@ -2336,7 +2336,7 @@ const Game = {
     clearPopups(); for (const k in FX) FX[k].clear();
     withSeed(this.cfg.id * 31 + 7, () => World.build(this.cfg));
     this.need = requiredCount(this.cfg); this.done = 0;
-    this.balls = this.maxBalls = this.cfg.balls; this.misses = 0; this.kicks = 0; this.score = 0; this.combo = 0; this.usedContinue = false; this.slow = false; this.slowAmt = 0; this.timeScale = 1; this.winPending = false;
+    this.balls = this.maxBalls = this.cfg.balls; this.misses = 0; this.kicks = 0; this.score = 0; this.combo = 0; this.usedContinue = false; this.slow = false; this.slowAmt = 0; this.timeScale = 1; this.winPending = false; this.focus = null; this.focusAmt = 0;
     Ball.reset(); this.camIntro = 1;
     this.mode = 'intro';
     UI.hud(true); UI.updateHUD();
@@ -2349,6 +2349,7 @@ const Game = {
   restart() { this.prepare(); this.begin(); },
 
   kick(a) {
+    if (this.focus) this.focus.t = this.focus.dur;
     Ball.vel.copy(launchVel(a)); Ball.spin = a.spin; Ball.state = 'flying'; Ball.t = 0; Ball.flags = { hits: 0, curve: Math.abs(a.spin) > 0.35, bounced: false };
     Ball.squash('z', 0.35);
     this.balls--; this.kicks++; Save.data.shots++;
@@ -2632,6 +2633,11 @@ const Game = {
     this.shake = Math.max(this.shake, 0.06); Bridge.vibrate(25);
     Music.intensity = Math.min(1, this.done / Math.max(1, this.need));
     if (!T.bonus && this.done >= this.need) { this.winPending = true; this.slow = false; }
+    // reaction cam: push in on the victim so the funny reaction reads on a phone screen
+    if (!T.bonus) {
+      const fp = T.type === 'dish' && World.tv ? World.tv.at.clone() : T.type === 'bin' ? at.clone().setY(at.y + 0.3) : at.clone();
+      this.focus = { p: fp, t: 0, dur: (T.type === 'dish' ? 3.2 : 1.9) + (this.winPending ? 0.6 : 0) };
+    }
     UI.updateHUD();
   },
   endShot() {
@@ -2640,7 +2646,7 @@ const Game = {
     this.slow = false;
     if (!B.flags.hits) { this.misses++; this.combo = 0; if (B.t > 0.3) popText(L('p_miss'), V3(clamp(B.pos.x, -5, 5), clamp(B.pos.y, 1.5, 10) + 0.6, clamp(B.pos.z, 0.5, 10)), { scale: 0.7, colors: ['#ffffff', '#b0a8c0'] }); }
     B.state = 'held'; B.group.visible = false;
-    if (this.winPending) { this.mode = 'over'; setTimeout(() => this.win(), 1100); return; }
+    if (this.winPending) { this.mode = 'over'; setTimeout(() => this.win(), this.focus ? Math.max(1100, (this.focus.dur - this.focus.t) * 1000 + 300) : 1100); return; }
     if (this.balls <= 0) { this.mode = 'over'; setTimeout(() => this.fail(), 900); return; }
     setTimeout(() => { if (this.mode === 'play' || this.mode === 'paused') { B.reset(); this.lock = 0.15; UI.updateHUD(); } }, 250);
     UI.updateHUD();
@@ -2681,7 +2687,12 @@ const Game = {
     this.slowAmt = lerp(this.slowAmt, this.slow ? 1 : 0, 1 - Math.exp(-dt * 6));
     const z = this.slowAmt;
     if (z > 0.01) { const bp = Ball.pos; basePos.lerp(V3(bp.x * 0.6, bp.y + 0.6, bp.z + 5), 0.4 * z); look.lerp(bp, 0.6 * z); }
-    camera.fov = 66 - 14 * z; camera.updateProjectionMatrix();
+    const F = this.focus;
+    if (F) { F.t += dt; if (F.t > F.dur && this.focusAmt < 0.01) this.focus = null; }
+    this.focusAmt = lerp(this.focusAmt || 0, F && F.t < F.dur ? 1 : 0, 1 - Math.exp(-dt * (F && F.t < F.dur ? 3.5 : 4.5)));
+    const fz = this.focusAmt;
+    if (fz > 0.01 && F) { basePos.lerp(V3(F.p.x * 0.75, F.p.y + 0.5, F.p.z + 7.5), 0.85 * fz); look.lerp(F.p, 0.9 * fz); }
+    camera.fov = 66 - 14 * z - 16 * fz; camera.updateProjectionMatrix();
     if (this.shake > 0.001) { basePos.x += (Math.random() - 0.5) * this.shake; basePos.y += (Math.random() - 0.5) * this.shake; this.shake *= Math.exp(-dt * 9); }
     camera.position.copy(basePos); camera.lookAt(look);
   },
@@ -2955,6 +2966,19 @@ function boot() {
   requestAnimationFrame(loop);
   // debug/screenshot helper: #lv12 opens level 12 directly
   if (location.hash.startsWith('#lv')) { const n = parseInt(location.hash.slice(3)) || 1; Save.data.unlocked = Math.max(Save.data.unlocked, n); UI.show(null); Game.startLevel(n - 1); }
+  else if (location.hash.startsWith('#demo')) {
+    // store-screenshot helper (debug builds only pass a hash): kicks at target k of level n -> #demo12.0
+    const [n, k] = location.hash.slice(5).split('.').map(Number); Save.data.unlocked = Math.max(Save.data.unlocked, n); UI.show(null); Game.startLevel(n - 1);
+    setTimeout(() => {
+      const T = World.targets.filter(t => !t.bonus && t.type !== 'tv')[k || 0]; if (!T) return;
+      const c = World.colliders.find(c => c.target === T);
+      const [x, y, z] = T.type === 'bin' ? [T.x, T.top + 0.3, T.z] : T.type === 'window' ? [T.at.x, T.at.y, 0.05] : c && c.sphere ? [c.c.x, c.c.y, c.c.z + 0.1] : c ? [(c.min.x + c.max.x) / 2, (c.min.y + c.max.y) / 2, c.max.z] : [T.at.x, T.at.y, T.at.z];
+      const sim = a => { const p = Ball.rest(), v = launchVel(a); for (let i = 0; i < 900; i++) { stepAcc(v, 0, _acc, true); v.addScaledVector(_acc, 1 / 120); v.multiplyScalar(1 - DRAG / 120); p.addScaledVector(v, 1 / 120); if (p.z <= z) return p; if (p.y < -1) return null; } return null; };
+      let best = null, be = 1e9;
+      for (let p = 0; p <= 1; p += 0.004) for (let ang = -0.5; ang <= 0.5; ang += 0.004) { const r = sim({ p, ang, spin: 0 }); if (!r) continue; const e = Math.hypot(r.x - x, r.y - y); if (e < be) { be = e; best = { p, ang, spin: 0, valid: true }; } }
+      if (best) Game.kick(best);
+    }, 4200);
+  }
   else if (location.hash === '#levels') UI.levels();
   else if (location.hash === '#skins') UI.skins();
 }

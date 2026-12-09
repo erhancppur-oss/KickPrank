@@ -183,7 +183,7 @@ const Game = {
     clearPopups(); for (const k in FX) FX[k].clear();
     withSeed(this.cfg.id * 31 + 7, () => World.build(this.cfg));
     this.need = requiredCount(this.cfg); this.done = 0;
-    this.balls = this.maxBalls = this.cfg.balls; this.misses = 0; this.kicks = 0; this.score = 0; this.combo = 0; this.usedContinue = false; this.slow = false; this.slowAmt = 0; this.timeScale = 1; this.winPending = false;
+    this.balls = this.maxBalls = this.cfg.balls; this.misses = 0; this.kicks = 0; this.score = 0; this.combo = 0; this.usedContinue = false; this.slow = false; this.slowAmt = 0; this.timeScale = 1; this.winPending = false; this.focus = null; this.focusAmt = 0;
     Ball.reset(); this.camIntro = 1;
     this.mode = 'intro';
     UI.hud(true); UI.updateHUD();
@@ -196,6 +196,7 @@ const Game = {
   restart() { this.prepare(); this.begin(); },
 
   kick(a) {
+    if (this.focus) this.focus.t = this.focus.dur;
     Ball.vel.copy(launchVel(a)); Ball.spin = a.spin; Ball.state = 'flying'; Ball.t = 0; Ball.flags = { hits: 0, curve: Math.abs(a.spin) > 0.35, bounced: false };
     Ball.squash('z', 0.35);
     this.balls--; this.kicks++; Save.data.shots++;
@@ -479,6 +480,11 @@ const Game = {
     this.shake = Math.max(this.shake, 0.06); Bridge.vibrate(25);
     Music.intensity = Math.min(1, this.done / Math.max(1, this.need));
     if (!T.bonus && this.done >= this.need) { this.winPending = true; this.slow = false; }
+    // reaction cam: push in on the victim so the funny reaction reads on a phone screen
+    if (!T.bonus) {
+      const fp = T.type === 'dish' && World.tv ? World.tv.at.clone() : T.type === 'bin' ? at.clone().setY(at.y + 0.3) : at.clone();
+      this.focus = { p: fp, t: 0, dur: (T.type === 'dish' ? 3.2 : 1.9) + (this.winPending ? 0.6 : 0) };
+    }
     UI.updateHUD();
   },
   endShot() {
@@ -487,7 +493,7 @@ const Game = {
     this.slow = false;
     if (!B.flags.hits) { this.misses++; this.combo = 0; if (B.t > 0.3) popText(L('p_miss'), V3(clamp(B.pos.x, -5, 5), clamp(B.pos.y, 1.5, 10) + 0.6, clamp(B.pos.z, 0.5, 10)), { scale: 0.7, colors: ['#ffffff', '#b0a8c0'] }); }
     B.state = 'held'; B.group.visible = false;
-    if (this.winPending) { this.mode = 'over'; setTimeout(() => this.win(), 1100); return; }
+    if (this.winPending) { this.mode = 'over'; setTimeout(() => this.win(), this.focus ? Math.max(1100, (this.focus.dur - this.focus.t) * 1000 + 300) : 1100); return; }
     if (this.balls <= 0) { this.mode = 'over'; setTimeout(() => this.fail(), 900); return; }
     setTimeout(() => { if (this.mode === 'play' || this.mode === 'paused') { B.reset(); this.lock = 0.15; UI.updateHUD(); } }, 250);
     UI.updateHUD();
@@ -528,7 +534,12 @@ const Game = {
     this.slowAmt = lerp(this.slowAmt, this.slow ? 1 : 0, 1 - Math.exp(-dt * 6));
     const z = this.slowAmt;
     if (z > 0.01) { const bp = Ball.pos; basePos.lerp(V3(bp.x * 0.6, bp.y + 0.6, bp.z + 5), 0.4 * z); look.lerp(bp, 0.6 * z); }
-    camera.fov = 66 - 14 * z; camera.updateProjectionMatrix();
+    const F = this.focus;
+    if (F) { F.t += dt; if (F.t > F.dur && this.focusAmt < 0.01) this.focus = null; }
+    this.focusAmt = lerp(this.focusAmt || 0, F && F.t < F.dur ? 1 : 0, 1 - Math.exp(-dt * (F && F.t < F.dur ? 3.5 : 4.5)));
+    const fz = this.focusAmt;
+    if (fz > 0.01 && F) { basePos.lerp(V3(F.p.x * 0.75, F.p.y + 0.5, F.p.z + 7.5), 0.85 * fz); look.lerp(F.p, 0.9 * fz); }
+    camera.fov = 66 - 14 * z - 16 * fz; camera.updateProjectionMatrix();
     if (this.shake > 0.001) { basePos.x += (Math.random() - 0.5) * this.shake; basePos.y += (Math.random() - 0.5) * this.shake; this.shake *= Math.exp(-dt * 9); }
     camera.position.copy(basePos); camera.lookAt(look);
   },

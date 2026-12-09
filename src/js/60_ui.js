@@ -237,6 +237,19 @@ function boot() {
   requestAnimationFrame(loop);
   // debug/screenshot helper: #lv12 opens level 12 directly
   if (location.hash.startsWith('#lv')) { const n = parseInt(location.hash.slice(3)) || 1; Save.data.unlocked = Math.max(Save.data.unlocked, n); UI.show(null); Game.startLevel(n - 1); }
+  else if (location.hash.startsWith('#demo')) {
+    // store-screenshot helper (debug builds only pass a hash): kicks at target k of level n -> #demo12.0
+    const [n, k] = location.hash.slice(5).split('.').map(Number); Save.data.unlocked = Math.max(Save.data.unlocked, n); UI.show(null); Game.startLevel(n - 1);
+    setTimeout(() => {
+      const T = World.targets.filter(t => !t.bonus && t.type !== 'tv')[k || 0]; if (!T) return;
+      const c = World.colliders.find(c => c.target === T);
+      const [x, y, z] = T.type === 'bin' ? [T.x, T.top + 0.3, T.z] : T.type === 'window' ? [T.at.x, T.at.y, 0.05] : c && c.sphere ? [c.c.x, c.c.y, c.c.z + 0.1] : c ? [(c.min.x + c.max.x) / 2, (c.min.y + c.max.y) / 2, c.max.z] : [T.at.x, T.at.y, T.at.z];
+      const sim = a => { const p = Ball.rest(), v = launchVel(a); for (let i = 0; i < 900; i++) { stepAcc(v, 0, _acc, true); v.addScaledVector(_acc, 1 / 120); v.multiplyScalar(1 - DRAG / 120); p.addScaledVector(v, 1 / 120); if (p.z <= z) return p; if (p.y < -1) return null; } return null; };
+      let best = null, be = 1e9;
+      for (let p = 0; p <= 1; p += 0.004) for (let ang = -0.5; ang <= 0.5; ang += 0.004) { const r = sim({ p, ang, spin: 0 }); if (!r) continue; const e = Math.hypot(r.x - x, r.y - y); if (e < be) { be = e; best = { p, ang, spin: 0, valid: true }; } }
+      if (best) Game.kick(best);
+    }, 4200);
+  }
   else if (location.hash === '#levels') UI.levels();
   else if (location.hash === '#skins') UI.skins();
 }

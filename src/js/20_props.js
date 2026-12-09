@@ -350,7 +350,7 @@ function makeDumpster(W, D, h) {
   [-W / 2 + 0.25, W / 2 - 0.25].forEach(x => [-D / 2 + 0.15, D / 2 - 0.15].forEach(z => { const w = mesh(G.cyl(0.08, 0.08, 0.06, 10), TM(0x1b1b22), x, 0.0, z, g); w.rotation.z = Math.PI / 2; }));
   // rubbish
   mesh(G.sph(0.22, 7, 5), TM(0x2a2a2a), -0.3, h * 0.45, 0.1, g); mesh(G.sph(0.18, 7, 5), TM(0xd8d0b0), 0.35, h * 0.42, -0.15, g); box(0.3, 0.2, 0.25, TM(0xb08a5a), 0.05, h * 0.5, 0.2, g);
-  const t = new THREE.Mesh(G.plane(0.9, 0.3), new THREE.MeshBasicMaterial({ map: signTexture('RECYCLE', '#2f7a46', '#ffffff') })); t.position.set(0, h * 0.55, D / 2 + 0.035); g.add(t);
+  const t = new THREE.Mesh(G.plane(0.9, 0.3), new THREE.MeshBasicMaterial({ map: signTexture('TRASH', '#2f7a46', '#ffffff') })); t.position.set(0, h * 0.55, D / 2 + 0.035); g.add(t);
   shadowy(g, true, true);
   return g;
 }
