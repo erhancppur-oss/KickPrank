@@ -25,7 +25,7 @@ Swipe the ball to kick it. Swipe longer for more power and sideways to aim. Curv
 • Hit the satellite dish so the neighbor's football match turns to static. He leans out of the window, shaking his fist!
 • Knock flower pots off balconies and shirts off the washing line
 • Smack the sleeping man's newspaper, bonk passers-by, scare the pigeons off the roof
-• Drop the ball into the trash can like a pro
+• Drop the ball into the dumpster like a pro
 
 🏙️ 60 LEVELS IN 5 NEIGHBORHOODS
 Sunny Street, Old Town, Rainy Lane, Night Block and Snowy Square. Each level is harder than the last: more targets, fewer balls, stronger wind, busy buses, lamp posts and closing shutters.
@@ -65,7 +65,7 @@ Sokak senin sahan, bütün mahalle senin kalen! Kick Prank komik bir sokak futbo
 • Çanak anteni vur, komşunun maçı karıncalansın. Pencereden sarkıp yumruğunu sallasın!
 • Balkondaki saksıyı ve çamaşır ipindeki gömleği düşür
 • Uyuyan amcanın gazetesini vur, yoldan geçenin kafasına vur, çatıdaki güvercinleri ürküt
-• Topu çöp kutusuna sok
+• Topu çöp konteynerine sok
 
 🏙️ 5 MAHALLEDE 60 BÖLÜM
 Güneşli Sokak, Eski Mahalle, Yağmurlu Sokak, Gece Bloğu ve Karlı Meydan. Her bölüm bir öncekinden zor: daha çok hedef, daha az top, daha sert rüzgâr, geçen otobüsler, sokak lambaları ve kapanan panjurlar.
